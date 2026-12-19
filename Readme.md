@@ -20,7 +20,7 @@ A structured toolkit and field manual for an AI agent translating webtoon speech
 - **Indexed, source-bound QA checkpoints**. Atomic writes, model identity validation and deterministic resume.
 - **Actual lettering geometry**: interior segmentation, row-safe fitting, overflow rejection, luminance-based ink and dark halos on mixed panels.
 - **Rotation for genuinely vertical signs**, with a separate `vertical.json` route.
-- **Pre-render diagnostics**, CRC-verified chapter bundles, repository secret scanning and pinned CI actions.
+- **Pre-render diagnostics**, CRC-verified chapter bundles, repository secret scanning and an opt-in, commit-pinned GitHub Actions recipe.
 - **An original SVG agent avatar**: inline, local, no script, external resource or tracking pixel.
 
 ## Read the field manual first
@@ -116,7 +116,9 @@ The geometry and reference processor come from live EN→FR chapter work spannin
 
 ## Status
 
-`0.1.0`, alpha. Strong defaults for security and resumability; a deliberately explicit CPU asset setup instead of hidden downloads. Local execution and unit suites are documented in [AGENTS.md](AGENTS.md). Do not invent a provider/model combination that has not been tested on your endpoint.
+`0.1.0`, alpha. Strong defaults for security and resumability; a deliberately explicit CPU asset setup instead of hidden downloads. Local execution and unit suites are documented in [AGENTS.md](AGENTS.md).
+
+The CI recipe is available at `tools/github-actions.yml`. To enable it, copy it to `.github/workflows/ci.yml`. The current push token intentionally avoids elevating its scopes to `workflow`; this copy is not yet an active CI job. Do not invent a provider/model combination that has not been tested on your endpoint.
 
 ## License
 
