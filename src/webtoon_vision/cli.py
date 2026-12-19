@@ -10,10 +10,11 @@ from pathlib import Path
 
 from .archive import build_archive
 from .config import ChapterConfig, load_config
+from .dedup import dedup_workdir
 from .privacy import scan_files, scan_git_tree
 from .provider import review_chapter, translate_chapter
 
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 REFERENCE = Path(__file__).with_name('reference')
 
 
@@ -85,6 +86,8 @@ def run(arguments: argparse.Namespace) -> dict:
         return build_archive(config.slug, config.workdir / 'fr_pages', config.cover, config.credits, config.output_zip)
     if arguments.command == 'vision':
         return translate_chapter(config)
+    if arguments.command == 'dedup':
+        return dedup_workdir(config.workdir)
     if arguments.command == 'qa':
         return review_chapter(config)
     if arguments.command == 'audit':
@@ -93,7 +96,8 @@ def run(arguments: argparse.Namespace) -> dict:
         return renderer(config, arguments.refresh)
     if arguments.command == 'run':
         steps = []
-        stages = [('prepare', lambda: renderer(config)), ('vision', lambda: translate_chapter(config)),
+        stages = [('prepare', lambda: renderer(config)), ('dedup', lambda: dedup_workdir(config.workdir)),
+                  ('vision', lambda: translate_chapter(config)),
                   ('qa', lambda: review_chapter(config)), ('audit', lambda: audit(config)),
                   ('render', lambda: renderer(config, True)),
                   ('bundle', lambda: build_archive(config.slug, config.workdir / 'fr_pages', config.cover, config.credits, config.output_zip))]
@@ -108,7 +112,7 @@ def run(arguments: argparse.Namespace) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog='webtoon', description='Private-by-default comic OCR and French lettering pipeline')
     parser.add_argument('--version', action='version', version=VERSION)
-    parser.add_argument('command', choices=['check', 'prepare', 'vision', 'qa', 'audit', 'render', 'bundle', 'run', 'scan', 'privacy'])
+    parser.add_argument('command', choices=['check', 'prepare', 'dedup', 'vision', 'qa', 'audit', 'render', 'bundle', 'run', 'scan', 'privacy'])
     parser.add_argument('config', nargs='?', help='Chapter TOML, except for repository scan')
     parser.add_argument('--refresh', action='store_true', help='Preserve current rendered pages and rerender')
     parser.add_argument('--repo', default='.', help='Git-root for scan')

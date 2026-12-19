@@ -3,16 +3,44 @@
   "evidence_id": "synthetic-local-verification-v1",
   "source_is_synthetic": true,
   "commands": [
-    {"command": "python -m pytest", "exit_code": 0, "stdout_saved_locally": true},
-    {"command": "ruff check src tests", "exit_code": 0, "stdout_saved_locally": true},
-    {"command": "pyright src/webtoon_vision", "exit_code": 0, "stdout_saved_locally": true},
-    {"command": "python -m webtoon_vision scan --repo .", "exit_code": 0, "stdout_saved_locally": true},
-    {"command": "python -m build", "exit_code": 0, "stdout_saved_locally": true},
-    {"command": "python tools/offline_smoke.py --workspace <external> --font <external> --bold-font <external> --lama <external> --archive-dir <external>", "exit_code": 0, "stdout_saved_locally": true},
-    {"command": "CairoSVG raster check and independent vertical-canvas integration check", "exit_code": 0, "stdout_saved_locally": true}
+    {
+      "command": "python -m pytest",
+      "exit_code": 0,
+      "stdout_saved_locally": true
+    },
+    {
+      "command": "ruff check src tests",
+      "exit_code": 0,
+      "stdout_saved_locally": true
+    },
+    {
+      "command": "pyright src/webtoon_vision",
+      "exit_code": 0,
+      "stdout_saved_locally": true
+    },
+    {
+      "command": "python -m webtoon_vision scan --repo .",
+      "exit_code": 0,
+      "stdout_saved_locally": true
+    },
+    {
+      "command": "python -m build",
+      "exit_code": 0,
+      "stdout_saved_locally": true
+    },
+    {
+      "command": "python tools/offline_smoke.py --workspace <external> --font <external> --bold-font <external> --lama <external> --archive-dir <external>",
+      "exit_code": 0,
+      "stdout_saved_locally": true
+    },
+    {
+      "command": "CairoSVG raster check and independent vertical-canvas integration check",
+      "exit_code": 0,
+      "stdout_saved_locally": true
+    }
   ],
   "counts": {
-    "tests_passed": 15,
+    "tests_passed": 18,
     "native_crops_reviewed": 3,
     "rendering_errors": 0,
     "secret_candidates": 0

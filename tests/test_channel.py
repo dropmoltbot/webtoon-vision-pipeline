@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 
 from webtoon_vision.archive import build_archive
 from webtoon_vision.config import ChapterConfig, load_config, validate_endpoint
+from webtoon_vision.dedup import dedup_workdir, merge_duplicates
 from webtoon_vision.privacy import scan_text
 from webtoon_vision.provider import Client, ProviderError, json_pair, retries, translate_chapter
 from webtoon_vision.reference.lettering import LayoutError, fit, ink_for, interior, line_x
@@ -186,3 +187,47 @@ def test_reference_sources_carry_no_personal_project_paths():
         body = source.read_text()
         assert '/home/dropxtor' not in body
         assert '/tmp/ch26' not in body
+
+
+def test_dedup_merges_duplicate_pair_with_union_box_and_longer_text():
+    entries = [
+        {'page': 0, 'box': [10, 10, 110, 60], 'text': 'ONE LINE OF DIALOGUE'},
+        {'page': 0, 'box': [20, 15, 120, 65], 'text': 'ONE LINE OF DIALOGUE REPEAT'},
+    ]
+    fr = {'ONE LINE OF DIALOGUE': 'COURT', 'ONE LINE OF DIALOGUE REPEAT': 'LONG'}
+    report = merge_duplicates(entries, fr)
+    assert report['merged'] == 1 and report['remaining_pairs'] == 0
+    active = [b for b in entries if not b.get('skip')]
+    assert len(active) == 1
+    kept = active[0]
+    assert kept['text'] == 'ONE LINE OF DIALOGUE REPEAT'
+    assert kept['box'] == [10, 10, 120, 65]
+    loser = next(b for b in entries if b.get('skip'))
+    assert loser['skip_reason'] == 'duplicate_merged'
+    assert fr == {'ONE LINE OF DIALOGUE REPEAT': 'LONG'}
+
+
+def test_dedup_ignores_distinct_bubbles_and_other_pages():
+    entries = [
+        {'page': 0, 'box': [10, 10, 110, 60], 'text': 'SAME TEXT BUT FAR AWAY'},
+        {'page': 0, 'box': [400, 10, 500, 60], 'text': 'SAME TEXT BUT FAR AWAY'},
+        {'page': 1, 'box': [10, 10, 110, 60], 'text': 'SAME TEXT BUT FAR AWAY'},
+        {'page': 0, 'box': [12, 12, 112, 62], 'text': 'COMPLETELY DIFFERENT SPEECH'},
+    ]
+    report = merge_duplicates(entries)
+    assert report['merged'] == 0
+    assert not any(b.get('skip') for b in entries)
+
+
+def test_dedup_is_idempotent_and_backs_up_before_writing(tmp_path):
+    from webtoon_vision.store import atomic_json
+    atomic_json(tmp_path / 'bubbles.json', [
+        {'page': 0, 'box': [10, 10, 110, 60], 'text': 'ONE LINE OF DIALOGUE'},
+        {'page': 0, 'box': [14, 12, 112, 62], 'text': 'ONE LINE OF DIALOGUE REPEAT'},
+    ])
+    first = dedup_workdir(tmp_path)
+    second = dedup_workdir(tmp_path)
+    assert first['merged'] == 1 and second['merged'] == 0
+    backups = list(tmp_path.glob('bubbles.json.bak-pre-dedup-*'))
+    assert len(backups) == 1
+    assert 'ONE LINE OF DIALOGUE REPEAT' in backups[0].read_text()

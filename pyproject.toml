@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "webtoon-vision-pipeline"
-version = "0.1.0"
+version = "0.2.0"
 description = "Privacy-first OCR, vision translation, QA and shape-aware French lettering for webtoons."
 readme = "Readme.md"
 requires-python = ">=3.11"

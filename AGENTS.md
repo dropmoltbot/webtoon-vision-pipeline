@@ -15,6 +15,7 @@ Hi. You are editing a private-by-default comic translation/lettering toolkit, no
 - Preserve checkpoint types and hashes; full dict source maps and finished indices need new versioned metadata if the schema changes.
 - Block malformed/unbounded model outputs before writing new files; never use `items[:len(result)]` to hide a short provider batch.
 - Preserve failure-cases (dark boxes, mixed panels, q/single punctuation line, glyph coverage, duplicate OCR, unnecessary `MaxFilter`, vertically stacked text).
+- Dedup merges are geometry edits: keep the union box and the complete transcription; the merged-away record stays in the file as an explicit skip, never deleted.
 - Add a reproducible synthetic case/tests instead of importing actual scans into the repo.
 
 A proposed provider/model replacement is not accepted because a catalog lists it. Test a real image response, provider account access and/or the necessary function/tools path on your configured target before documenting it as tested.

@@ -9,7 +9,7 @@ The toolkit must never require a private token, seed, API key or identification 
 ### Before writing anything
 
 1. Read `AGENTS.md`, `Readme.md`, `PRIVACY.md` and this guide.
-2. Establish which command and scope is being tested: `check`, `prepare`, `vision`, `qa`, `audit`, `render`, `bundle` or repository `scan`.
+2. Establish which command and scope is being tested: `check`, `prepare`, `dedup`, `vision`, `qa`, `audit`, `render`, `bundle` or repository `scan`.
 3. Inspect the actual host with inexpensive system tools. Do not assume RAM, GPU, layout library wrappers or network fragments are universal.
 4. Check whether the chapter already has resumable checkpoint state. Do not rerun the whole batch merely because one apply function failed.
 5. Keep deletions scoped: preserve rendered pages and use `--refresh` or a timestamped local backup instead.

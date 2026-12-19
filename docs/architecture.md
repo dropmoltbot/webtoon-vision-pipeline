@@ -9,6 +9,8 @@
  [prepare] ─── local JPEGs ── RapidOCR ── OCR boxes ── union-find ── bubbles.json
            │                              + local re-OCR (x2 crops)
            ▼
+ [dedup]   ─── >50% overlap + >0.7 similarity ── union box, longer text, loser skipped
+           ▼
  [vision]  ── box±18px crop ── JPEG JPEG/base64, 900px cap ── OpenAI-compatible vision
            │                              (provider key only from named env var)
            ├────────► vision_nebius.json: atomic checkpoint, provider id, EN/FR pair
@@ -57,7 +59,7 @@ The legacy CPU subprocess receives a **minimal environment**, without provider c
 ]
 ```
 
-`page` is an integer index. Coordinates use the original image, `x0 < x1` and `y0 < y1`. Skipped art/no-dialogue entries are not painted over. `skip_reason` may record why a bubble was skipped.
+`page` is an integer index. Coordinates use the original image, `x0 < x1` and `y0 < y1`. Skipped art/no-dialogue entries are not painted over. `skip_reason` may record why a bubble was skipped; `duplicate_merged` is written by `webtoon dedup`.
 
 ### `vision_nebius.json`
 
@@ -107,7 +109,7 @@ The `reference/` directory is intentionally executable code, not a fictionally a
 - `overlay_vertical.py`: bounded vertical layout on a rotated canvas with LaMa cleanup.
 - `audit.py`: real pre-render rule diagnostics. Outputs contain bounded local OCR snippets; share aggregate counts only when publishing a test report.
 
-The clean orchestration modules (`config`, `provider`, `store`, `privacy`, `archive`, `cli`) are separate from provider inference policy and legacy CPU implementation to make those boundaries auditable, rather than hide key handling inside the comic scripts.
+The clean orchestration modules (`config`, `dedup`, `provider`, `store`, `privacy`, `archive`, `cli`) are separate from provider inference policy and legacy CPU implementation to make those boundaries auditable, rather than hide key handling inside the comic scripts.
 
 ## Completion gates
 

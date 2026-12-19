@@ -6,7 +6,7 @@ This records a real working session, not a fictional product benchmark: **BHKY, 
 
 ### Black ink on black narration boxes
 
-The renderer drew `(0,0,0)` in every box. A flood-fill/fitting success says nothing about contrast. A dedicated audit counted dark source regions: **21 in ch12, 43 in ch13, 69 in ch14**. Those chapters had already passed a layout test, but French over dark original lettering was unreadable.
+The renderer drew `(0,0,0)` in every box. A flood-fill/fitting success says nothing about contrast. A dedicated audit counted dark source regions chapter by chapter; the delivered state carries **390 dark and 94 mixed-background bubbles** across the sixteen chapters ([benchmarks](benchmarks.md)). The first three chapters exposed the defect immediately after passing a layout test, but French over dark original lettering was unreadable.
 
 **Fix:** `ink_for(gray, box)` selects the ink from the median original luminance inside the intended box. White ink at median <110, black otherwise. The same color must be used for manually drawn cedillas. Check native crops before shipping, and reprocess **every affected already-delivered chapter**, not only the one where the defect was noticed.
 
@@ -36,7 +36,7 @@ An upstream gateway changed from usable image+translation calls to a stable HTTP
 
 For text-only QA, the field flow used `deepseek-ai/DeepSeek-V4-Pro-0813`, `max_tokens: 8000`, temperature `0`, and bounded batches. An observed wrong-length batch (`8 != 10`) had to remain an error; accepting it would potentially rewrite the wrong speech.
 
-**Indexed resume + source hashes** are now required for QA. Pinning by a matching provider-name alone is too weak.
+**Indexed resume + source hashes** are now required for QA. Pinning by a matching provider-name alone is too weak. The full provider contract, including the reasoning-starvation trace and the QA batch-length rule, is in [providers](providers.md).
 
 ## 4. OCR boxes are not safe layout coordinates
 
@@ -46,7 +46,7 @@ RapidOCR needed slices (~1500px high, stride 1300) to avoid downscaled full-stri
 
 Refine passes created near-identical records for one text area. Each individual fit could pass, then the renderer overprinted the two. A visible artifact looked like `E POUR` over another line.
 
-**Detection:** >50% overlap of the smaller box with >0.7 normalized text similarity. Verify the source crop, merge to the complete transcription and use their coordinate union. Do not blindly intersect only lines inside a single bubble, and do not confuse a large legitimately tall panel with a duplicate.
+**Detection:** >50% overlap of the smaller box with >0.7 normalized text similarity. Verify the source crop, merge to the complete transcription and use their coordinate union. The merge now ships as `webtoon dedup`: union box, longer transcription, loser kept as `skip_reason: duplicate_merged`, translation keys remapped, timestamped backups, idempotent re-runs. Do not blindly intersect only lines inside a single bubble, and do not confuse a large legitimately tall panel with a duplicate.
 
 A single prose block can also be incorrectly split into three when line spacing is large. OCR block reconstruction is an editorial/geometry task, not a translation-model concern.
 
