@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webtoon-vision-pipeline"
+version = "0.1.0"
+description = "Privacy-first OCR, vision translation, QA and shape-aware French lettering for webtoons."
+readme = "Readme.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "dropmoltbot"}]
+keywords = ["webtoon", "ocr", "vision", "translation", "lettering", "ai-agent", "privacy"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = ["Pillow>=10.4,<13", "numpy>=1.26,<4"]
+
+[project.optional-dependencies]
+render = ["opencv-python-headless>=4.10,<5", "fonttools>=4.50,<5", "torch>=2.2"]
+ocr = ["rapidocr-onnxruntime>=1.4"]
+dev = ["pytest>=8,<10", "ruff>=0.8", "pyright>=1.1.390", "build>=1.2", "cairosvg>=2.7,<3", "opencv-python-headless>=4.10,<5", "fonttools>=4.50,<5"]
+
+[project.scripts]
+webtoon = "webtoon_vision.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dropmoltbot/webtoon-vision-pipeline"
+Issues = "https://github.com/dropmoltbot/webtoon-vision-pipeline/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["webtoon_vision*"]
+
+[tool.setuptools.package-data]
+"webtoon_vision.reference" = ["*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+exclude = ["tests", "src/webtoon_vision/reference/legacy_renderer.py", "src/webtoon_vision/reference/overlay_vertical.py"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+# Schema violations deliberately use user-facing ValueError, not implementation TypeError.
+ignore = ["TRY004"]
+
+[tool.ruff.lint.per-file-ignores]
+# Preserved, case-tested CPU renderer: modern orchestration gets full static checks.
+"src/webtoon_vision/reference/*" = ["ALL"]

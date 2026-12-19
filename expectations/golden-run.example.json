@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "evidence_id": "synthetic-local-verification-v1",
+  "source_is_synthetic": true,
+  "commands": [
+    {"command": "python -m pytest", "exit_code": 0, "stdout_saved_locally": true},
+    {"command": "python -m webtoon_vision scan --repo .", "exit_code": 0, "stdout_saved_locally": true}
+  ],
+  "counts": {
+    "tests_passed": 0,
+    "native_crops_reviewed": 0,
+    "rendering_errors": 0,
+    "secret_candidates": 0
+  },
+  "gates": {
+    "source_not_published": true,
+    "zip_verified": false,
+    "native_visual_review": "not_applicable",
+    "remote_head_verified": false
+  }
+}

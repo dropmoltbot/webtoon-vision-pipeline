@@ -1,0 +1,27 @@
+[chapter]
+slug = "demo-ch01-fr"
+# Required for a full run: a source you are authorized to retrieve.
+# The page base ends with the per-chapter directory, N.jpg is appended.
+page_base_url = ""
+pages = 1
+workdir = "../work/demo-ch01"
+
+[provider]
+base_url = "https://api.tokenfactory.nebius.com/v1"
+key_env = "WVP_API_KEY"
+vision_model = "nvidia/Nemotron-3.5-Super-VL"
+qa_model = "deepseek-ai/DeepSeek-V4-Pro-0813"
+max_workers = 2
+max_tokens = 4000
+allow_local_http = false
+
+[assets]
+# Local, authorised font and model files. NOT included in this repository.
+dialogue_font = "/opt/webtoon/AnimeAce.ttf"
+shout_font = "/opt/webtoon/AnimeAce-Bold.ttf"
+lama_model = "/opt/webtoon/big-lama.pt"
+cover = "../artwork/cover.jpg"
+credits = "../artwork/credits_fr.jpg"
+
+[archive]
+output = "../renders/demo-ch01_FR.zip"

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Webtoon Vision Agent</title>
+  <desc id="desc">Original hooded owl reading a speech balloon in a teal terminal. The owl has one eye for layout and one for code. No external resources, scripts or tracking pixels.</desc>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#09161e"/>
+      <stop offset="1" stop-color="#03080c"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#163a48"/>
+      <stop offset="1" stop-color="#0c202b"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e1f6f6"/>
+      <stop offset="1" stop-color="#a8dadd"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="36" y="36" width="440" height="440" rx="40"/></clipPath>
+    <pattern id="scanlines" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 7H8" stroke="#9ee8ed" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" rx="72" fill="#02080d"/>
+  <rect x="24" y="24" width="464" height="464" rx="48" fill="url(#back)" stroke="#174654" stroke-width="2"/>
+  <g clip-path="url(#screen)">
+    <path d="M40 96H472M40 408H472M96 40V472M408 40V472" stroke="#1b5060" stroke-opacity=".18"/>
+    <rect x="36" y="36" width="440" height="440" fill="url(#scanlines)"/>
+  </g>
+  <g fill="#93ebee" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-weight="700">
+    <text x="58" y="80" font-size="21">&gt;_ see.glyphs</text>
+    <text x="399" y="455" font-size="17">UTF-8</text>
+  </g>
+  <circle cx="455" cy="69" r="4" fill="#6fdb9a"/>
+  <path d="M101 223Q125 101 255 86Q390 101 411 223L398 364Q361 428 255 438Q148 428 115 364Z" fill="url(#hood)" stroke="#4faebe" stroke-width="4"/>
+  <path d="M132 211Q155 123 256 115Q358 124 381 211L369 333Q344 399 256 407Q169 399 145 333Z" fill="#040d13" stroke="#235767" stroke-width="2"/>
+  <path d="M145 178L178 144L204 164M366 178L334 144L309 164" fill="none" stroke="#65bfcb" stroke-width="6" stroke-linejoin="bevel"/>
+  <g fill="#122d38" stroke="#83dbe3" stroke-width="3">
+    <circle cx="197" cy="239" r="54"/>
+    <circle cx="314" cy="239" r="54"/>
+  </g>
+  <g fill="#e6fbfb">
+    <ellipse cx="195" cy="239" rx="25" ry="29"/>
+    <ellipse cx="313" cy="239" rx="25" ry="29"/>
+  </g>
+  <g fill="#032029">
+    <circle cx="194" cy="240" r="13"/>
+    <circle cx="313" cy="240" r="13"/>
+  </g>
+  <g fill="#a8f4ea">
+    <circle cx="201" cy="233" r="4"/>
+    <circle cx="320" cy="233" r="4"/>
+  </g>
+  <path d="M135 239H164M348 239H379" stroke="#6ccdd7" stroke-width="8"/>
+  <path d="M178 302L255 328L334 302L324 341L255 360L188 341Z" fill="#0a2530"/>
+  <path d="M244 303L268 303L255 323Z" fill="#77ebdc"/>
+  <path d="M255 116V170" stroke="#56bfcf" stroke-width="3" stroke-dasharray="3 7"/>
+  <path d="M196 364V390M314 364V390" stroke="#2f7988" stroke-width="3"/>
+  <circle cx="196" cy="381" r="4" fill="#00baa9"/>
+  <circle cx="314" cy="381" r="4" fill="#00baa9"/>
+  <g transform="translate(0,-30)">
+    <rect x="158" y="157" width="72" height="34" rx="9" fill="url(#paper)"/>
+    <path d="M167 183L161 200L180 189" fill="url(#paper)"/>
+    <path d="M174 166L167 174L174 182M215 166L222 174L215 182M199 163L192 185" fill="none" stroke="#0c4652" stroke-width="3"/>
+  </g>
+  <path d="M79 329H102V305M432 304V329H409M83 363L68 378L83 393" fill="none" stroke="#437b89" stroke-width="3"/>
+  <path d="M411 130V115M404 122H418" stroke="#ddfbb6" stroke-width="3"/>
+  <rect x="31" y="31" width="450" height="450" rx="43" fill="none" stroke="#48a5b6" stroke-opacity=".22"/>
+</svg>

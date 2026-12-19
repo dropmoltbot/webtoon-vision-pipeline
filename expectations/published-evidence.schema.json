@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dropmoltbot/webtoon-vision-pipeline/schemas/expectations-evidence.json",
+  "title": "Sanitized, shareable agent evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence_id", "source_is_synthetic", "commands", "counts", "gates"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "evidence_id": {"type": "string", "pattern": "^[a-z0-9._-]{3,80}$"},
+    "source_is_synthetic": {
+      "type": "boolean",
+      "description": "True only for a synthetic scene, not a private publisher page."
+    },
+    "commands": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "exit_code"],
+        "properties": {
+          "command": {"type": "string", "maxLength": 180, "not": {"pattern": "(?i)(bearer|gho_|sk-[a-z0-9]|AKIA)"}},
+          "exit_code": {"type": "integer", "minimum": 0, "maximum": 255},
+          "stdout_saved_locally": {"type": "boolean"}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tests_passed", "rendering_errors", "secret_candidates"],
+      "properties": {
+        "tests_passed": {"type": "integer", "minimum": 0},
+        "native_crops_reviewed": {"type": "integer", "minimum": 0, "maximum": 200},
+        "rendering_errors": {"type": "integer", "minimum": 0},
+        "secret_candidates": {"type": "integer", "minimum": 0}
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_not_published", "zip_verified", "remote_head_verified"],
+      "properties": {
+        "source_not_published": {"const": true},
+        "zip_verified": {"type": "boolean"},
+        "native_visual_review": {
+          "type": "string",
+          "enum": ["not_applicable", "pass_no_defect", "requires_correction"]
+        },
+        "remote_head_verified": {"type": "boolean"}
+      }
+    }
+  },
+  "$comment": "Intentionally no raw OCR, translations, private endpoints, API keys, cookies, request buffers, images, artwork, personal filesystem paths or unbounded command output."
+}
